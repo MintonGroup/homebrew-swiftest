@@ -7,8 +7,8 @@ integrates orbits, and exports trajectories without a Python runtime.
 ## Install
 
 ```sh
-brew install mintongroup/swiftest/swiftest
-brew test mintongroup/swiftest/swiftest
+brew install mintongroup/tap/swiftest
+brew test mintongroup/tap/swiftest
 man 1 swiftest
 ```
 
