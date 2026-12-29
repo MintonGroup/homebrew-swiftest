@@ -37,7 +37,13 @@ class Swiftest < Formula
       -DMACHINE_CODE_VALUE=generic
       -DPython_EXECUTABLE=#{formula_opt_bin("python@3.15")}/python3.15
     ]
-    args << "-DCMAKE_PREFIX_PATH=#{formula_opt_prefix("openblas")}" if OS.linux?
+    if OS.mac?
+      # Homebrew's clang wrapper strips -lgomp. Link the Fortran OpenMP runtime by path.
+      args << "-DOpenMP_Fortran_LIBRARIES=#{formula_opt_lib("gcc")}/gcc/current/libgomp.dylib"
+    end
+    if OS.linux?
+      args << "-DCMAKE_PREFIX_PATH=#{formula_opt_prefix("openblas")}"
+    end
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
     system "cmake", "--build", "build", "--target", "swiftest_exe"
     bin.install "build/bin/swiftest"
